@@ -6,10 +6,12 @@ local ipc = "noctalia msg "
 
 local mainMod = "SUPER"
 local secondaryMod = "SHIFT"
+local tertiaryMod = "CTRL"
 
 
 -- Launch programs
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(Terminal), { description = "Open assigned Terminal" })
+hl.bind(tertiaryMod .. " + F", hl.dsp.exec_cmd(Terminal .. " -e tmux-sessionizer"))
 
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FileManager), { description = "Open assigned file manager" })
 
@@ -23,11 +25,17 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"), { d
 hl.bind(mainMod .. " + " .. secondaryMod .. " + S", hl.dsp.exec_cmd(ipc .. "screenshot region"),
     { description = "Open assigned file manager" })
 
+hl.bind(mainMod .. " + " .. secondaryMod .. " + T", hl.dsp.window.float())
+
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ "fullscreen", "toggle", "true", activewindow }),
     { description = "Open assigned file manager" })
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(ipc .. "panel-toggle noctalia/timer:panel"), { description = "Open Timer" })
 hl.bind(mainMod .. " + " .. secondaryMod .. " + R", hl.dsp.exec_cmd(ipc .. "plugin noctalia/timer:panel [:default] pause"), { description = "Open Timer" })
+
+-- Screenshot bind
+hl.bind(mainMod .. " + " .. tertiaryMod .. " + S", hl.dsp.exec_cmd("pkill slurp || (slurp | grim -g - - | wl-copy)"), { description = "Take a screenshot within a region"})
+
 
 -- Kill windows
 hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Kill focused window" })
@@ -62,3 +70,13 @@ for n, resizeDir in ipairs(resizeDirs) do
         hl.dsp.window.resize({ x = resizeDir[1], y = resizeDir[2], relative = true, window = "activewindow" }),
         { description = "Resize window " .. tostring(resizeDir) })
 end
+
+
+-- Drag floating binds
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+
+
+
+-- Lock Screen
+hl.bind(mainMod ..  " + " .. tertiaryMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
+hl.bind(mainMod ..  " + " .. tertiaryMod .. " + E", hl.dsp.exec_cmd("noctalia msg session logout"))

@@ -6,6 +6,6 @@ Browser = "firefox"
 
 -- Monitors
 MainMonitor = "DP-1"
-SecondaryMonitor = "HDMI-A-1"
+SecondaryMonitor = "HDMI-A-2"
 
 CursorSize = 24
