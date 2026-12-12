@@ -10,7 +10,7 @@ end)
 
 -- DISCORD
 hl.window_rule({
-    name = "discord-to-ws6",
-    match = { class = "^discord$" },
-    workspace = "6 silent"
+    name = "discord-to-chat",
+    match = { class = "^(discord|vesktop)$" },
+    workspace = "special:chat silent"
 })

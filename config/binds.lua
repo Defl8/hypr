@@ -80,3 +80,7 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 -- Lock Screen
 hl.bind(mainMod ..  " + " .. tertiaryMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mainMod ..  " + " .. tertiaryMod .. " + E", hl.dsp.exec_cmd("noctalia msg session logout"))
+
+
+hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("chat"))
+hl.bind(mainMod .. " + " .. secondaryMod .. " + D", hl.dsp.window.move({ workspace = "special:chat", follow = false }))
